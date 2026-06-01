@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('POST /api/v1/auth/register', async ({ request }) => {
   const timestamp = Date.now();
-  const email = `user_${timestamp}@example.com`;
+  const email = `user_${timestamp}@gmail.com`;  // ← реальный домен
   
   const response = await request.post('http://localhost:8000/api/v1/auth/register', {
     data: {
@@ -19,4 +19,4 @@ test('POST /api/v1/auth/register', async ({ request }) => {
     const body = await response.json();
     console.log('⚠️ Ошибка регистрации:', body);
   }
-});
+}); 
